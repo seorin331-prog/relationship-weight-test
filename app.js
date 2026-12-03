@@ -29,8 +29,11 @@ let state = readState();
 let toastTimer;
 
 function readState() {
-  try { return JSON.parse(localStorage.getItem(KEY)) || { view: "home", answers: Array(10).fill(null), result: null }; }
-  catch { return { view: "home", answers: Array(10).fill(null), result: null }; }
+  const empty = { view: "home", current: 0, answers: Array(10).fill(null), result: null, history: [] };
+  try {
+    const stored = JSON.parse(localStorage.getItem(KEY));
+    return stored && typeof stored === "object" ? { ...empty, ...stored, history: Array.isArray(stored.history) ? stored.history.slice(0, 2) : [] } : empty;
+  } catch { return empty; }
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
 function setView(view) { state.view = view; save(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
@@ -44,16 +47,55 @@ function render() {
   document.querySelectorAll("[data-view]").forEach(el => el.addEventListener("click", () => setView(el.dataset.view)));
 }
 function renderHome() {
-  app.innerHTML = `<section class="hero"><div class="hero-copy"><div class="eyebrow">A LITTLE TEST ABOUT LOVE</div><h1>在爱里，<br />你的重心<em>在哪里？</em></h1><p>通过 10 个更贴近日常相处的情境，观察你如何安排自己的需要、理解伴侣的感受，并在独立与亲密之间寻找适合自己的位置。结果不是好坏评判，也不是给你贴标签，而是一份帮助你开始自我觉察的小参考。</p><div class="hero-actions">${button(`开始测试 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`, "start")}<span class="hero-note">10 道题 · 每题 4 个选择 · 无对错 · 结果仅供参考</span></div></div><div class="hero-art" aria-hidden="true"><div class="art-orbit"><div class="art-center">关系的重心</div><span class="art-dot dot-one"></span><span class="art-dot dot-two"></span><span class="art-dot dot-three"></span><span class="art-label label-self">自我</span><span class="art-label label-other">对方</span></div><div class="hero-stamp">认识自己<br />也靠近彼此</div></div></section>`;
-  app.querySelector('[data-action="start"]').addEventListener("click", () => { if (!state.answers.some(x => x !== null)) state.answers = Array(10).fill(null); setView("quiz"); });
+  app.innerHTML = `<section class="hero"><div class="hero-copy"><div class="eyebrow">A LITTLE TEST ABOUT LOVE</div><h1>在爱里，<br />你的重心<em>在哪里？</em></h1><p>通过 10 个更贴近日常相处的情境，观察你如何安排自己的需要、理解伴侣的感受，并在独立与亲密之间寻找适合自己的位置。结果不是好坏评判，也不是给你贴标签，而是一份帮助你开始自我觉察的小参考。</p><div class="hero-actions">${button(`开始测试 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`, "start")}<span class="hero-note">10 道题 · 每题 4 个选择 · 无对错 · 结果仅供参考</span></div></div><div class="hero-art" aria-hidden="true"><div class="art-orbit"><div class="art-center">关系的重心</div><span class="art-dot dot-one"></span><span class="art-dot dot-two"></span><span class="art-dot dot-three"></span><span class="art-label label-self">自我</span><span class="art-label label-other">对方</span></div><div class="hero-stamp">认识自己<br />也靠近彼此</div></div></section>${renderHistory()}`;
+  app.querySelector('[data-action="start"]').addEventListener("click", startTest);
+  bindHistoryButtons();
+}
+function startTest() {
+  if (state.result || state.answers.every(x => x !== null)) { state.answers = Array(10).fill(null); state.result = null; state.current = 0; }
+  else if (state.answers.some(x => x !== null)) state.current = Math.max(0, state.answers.findIndex(x => x === null));
+  else state.current = 0;
+  setView("quiz");
 }
 function renderQuiz() {
   let index = Math.max(0, Math.min(9, Number(state.current) || 0)); state.current = index;
   const q = QUESTIONS[index], selected = state.answers[index];
-  app.innerHTML = `<section class="section-wrap"><div class="quiz-top"><span class="eyebrow">YOUR RELATIONSHIP RHYTHM</span><span class="quiz-count"><strong>${index + 1}</strong> / 10</span></div><div class="quiz-track"><div class="quiz-fill" style="width:${(index + 1) * 10}%"></div></div><div class="question-card"><div class="question-kicker">QUESTION ${String(index + 1).padStart(2, "0")}</div><h1 class="question-title">${escapeHtml(q.text)}</h1><div class="options">${q.options.map((option, i) => `<button class="option ${selected === i ? "selected" : ""}" data-option="${i}" aria-pressed="${selected === i}"><span class="option-key">${"ABCD"[i]}</span><span class="option-copy">${escapeHtml(option)}</span><span class="option-mark" aria-hidden="true">✓</span></button>`).join("")}</div><div class="quiz-controls">${button("← 上一题", "prev", "button button-outline")}<button class="button" data-action="next" ${selected === null ? "disabled" : ""}>${index === 9 ? "查看结果 →" : "下一题 →"}</button></div></div></section>`;
-  app.querySelectorAll("[data-option]").forEach(el => el.addEventListener("click", () => { state.answers[index] = Number(el.dataset.option); save(); renderQuiz(); }));
+  app.innerHTML = `<section class="section-wrap"><div class="quiz-top"><span class="eyebrow">YOUR RELATIONSHIP RHYTHM</span><span class="quiz-count"><strong>${index + 1}</strong> / 10</span></div><div class="quiz-track"><div class="quiz-fill" style="width:${(index + 1) * 10}%"></div></div><div class="question-card"><div class="question-kicker">QUESTION ${String(index + 1).padStart(2, "0")}</div><h1 class="question-title">${escapeHtml(q.text)}</h1><div class="options">${q.options.map((option, i) => `<button class="option ${selected === i ? "selected" : ""}" data-option="${i}" aria-pressed="${selected === i}"><span class="option-key">${"ABCD"[i]}</span><span class="option-copy">${escapeHtml(option)}</span><span class="option-mark" aria-hidden="true">✓</span></button>`).join("")}</div><div class="quiz-controls">${button("← 上一题", "prev", "button button-outline")}<span class="quiz-auto-note">选择后自动进入${index === 9 ? "结果页" : "下一题"}</span></div></div></section>`;
+  app.querySelectorAll("[data-option]").forEach(el => el.addEventListener("click", () => {
+    const answer = Number(el.dataset.option);
+    state.answers[index] = answer;
+    save();
+    app.querySelectorAll(".option.selected").forEach(option => option.classList.remove("selected"));
+    el.classList.add("selected");
+    el.setAttribute("aria-pressed", "true");
+    window.setTimeout(() => { if (state.view === "quiz" && state.current === index && state.answers[index] === answer) advanceQuiz(index); }, 180);
+  }));
   app.querySelector('[data-action="prev"]').addEventListener("click", () => { if (index === 0) setView("home"); else { state.current--; save(); renderQuiz(); } });
-  app.querySelector('[data-action="next"]').addEventListener("click", () => { if (state.answers[index] === null) return; if (index < 9) { state.current++; save(); renderQuiz(); } else { state.result = calculate(); save(); setView("calculating"); setTimeout(() => { if (state.view === "calculating") setView("result"); }, 850); } });
+}
+function advanceQuiz(index) {
+  if (index < 9) { state.current = index + 1; save(); renderQuiz(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+  const completed = calculate();
+  const record = { ...completed, id: `${Date.now()}`, answers: [...state.answers] };
+  state.history = [record, ...(state.history || []).filter(item => item.id !== record.id)].slice(0, 2);
+  state.result = record;
+  save();
+  setView("calculating");
+  setTimeout(() => { if (state.view === "calculating") setView("result"); }, 700);
+}
+function renderHistory() {
+  const records = (state.history || []).slice(0, 2);
+  if (!records.length) return "";
+  return `<section class="history-panel"><div class="history-heading"><div><div class="eyebrow">YOUR RECENT RESULTS</div><h2>最近答题记录</h2></div><span>保留最近 2 条</span></div><div class="history-list">${records.map(record => { const type = TYPES.find(item => item.id === record.typeId) || TYPES[2]; return `<article class="history-item"><div><strong>${type.name}</strong><span>${new Date(record.completedAt).toLocaleDateString("zh-CN", { year: "numeric", month: "2-digit", day: "2-digit" })} · 自我 ${record.selfPercent}% / 对方 ${record.otherPercent}%</span></div><button class="history-open" data-record-id="${escapeHtml(record.id)}">查看结果 →</button></article>`; }).join("")}</div></section>`;
+}
+function bindHistoryButtons() {
+  app.querySelectorAll("[data-record-id]").forEach(el => el.addEventListener("click", () => {
+    const record = (state.history || []).find(item => item.id === el.dataset.recordId);
+    if (!record) return;
+    state.result = record;
+    if (Array.isArray(record.answers)) state.answers = [...record.answers];
+    state.view = "result";
+    save(); render(); window.scrollTo({ top: 0, behavior: "smooth" });
+  }));
 }
 function calculate() {
   const picks = state.answers; let s = 0, o = 0, aCount = 0, dCount = 0, shared = 0;
@@ -72,10 +114,11 @@ function getResult() { if (!state.result) state.result = calculate(); return { .
 function renderCalculating() { app.innerHTML = `<section class="loading-view"><div><div class="loading-ring"></div><div class="eyebrow">A MOMENT FOR YOURSELF</div><p>正在计算你的关系权重…</p></div></section>`; }
 function renderResult() {
   const r = getResult(), t = r.type;
-  app.innerHTML = `<section class="section-wrap"><button class="back-link" data-action="home">← 返回首页</button><div class="result-layout"><div class="result-identity"><div class="eyebrow">YOUR RESULT</div><h1 class="result-name">${t.name}</h1><p class="result-tagline">${t.summary}</p><div class="score-row"><span>自我需求</span><span>${r.selfPercent}%</span></div><div class="score-track"><div class="score-self" style="width:${r.selfPercent}%"></div><div class="score-other"></div></div><div class="score-row"><span>对方需求</span><span>${r.otherPercent}%</span></div><p class="hero-note" style="margin-top:20px">S ${r.s} 分　·　O ${r.o} 分</p></div><div class="result-copy"><div class="eyebrow">A GENTLE REFLECTION</div><h3>你在关系中的样子</h3><p>${t.detail}</p><div class="insight-grid"><div class="insight"><strong>你的优势</strong><p>${t.strength}</p></div><div class="insight"><strong>可以留意</strong><p>${t.tip}</p></div></div><p class="hero-note">这次结果来自你的选择，只是一个观察角度，不定义完整的你。</p><div class="result-actions">${button("分享我的结果", "share")}${button("全部类型", "types", "button button-outline")}${button("重新测试", "restart", "button button-outline")}</div></div></div></section>`;
+  app.innerHTML = `<section class="section-wrap"><button class="back-link" data-action="home">← 返回首页</button><div class="result-layout"><div class="result-identity"><div class="eyebrow">YOUR RESULT</div><h1 class="result-name">${t.name}</h1><p class="result-tagline">${t.summary}</p><div class="score-row"><span>自我需求</span><span>${r.selfPercent}%</span></div><div class="score-track"><div class="score-self" style="width:${r.selfPercent}%"></div><div class="score-other"></div></div><div class="score-row"><span>对方需求</span><span>${r.otherPercent}%</span></div><p class="hero-note" style="margin-top:20px">S ${r.s} 分　·　O ${r.o} 分</p></div><div class="result-copy"><div class="eyebrow">A GENTLE REFLECTION</div><h3>你在关系中的样子</h3><p>${t.detail}</p><div class="insight-grid"><div class="insight"><strong>你的优势</strong><p>${t.strength}</p></div><div class="insight"><strong>可以留意</strong><p>${t.tip}</p></div></div><p class="hero-note">这次结果来自你的选择，只是一个观察角度，不定义完整的你。</p><div class="result-actions">${button("分享我的结果", "share")}${button("全部类型", "types", "button button-outline")}${button("重新测试", "restart", "button button-outline")}</div></div></div>${renderHistory()}</section>`;
   app.querySelector('[data-action="home"]').addEventListener("click", () => setView("home")); app.querySelector('[data-action="share"]').addEventListener("click", () => setView("share")); app.querySelector('[data-action="types"]').addEventListener("click", () => setView("types")); app.querySelector('[data-action="restart"]').addEventListener("click", restart);
+  bindHistoryButtons();
 }
-function restart() { state = { view: "quiz", current: 0, answers: Array(10).fill(null), result: null }; save(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function restart() { state = { ...state, view: "quiz", current: 0, answers: Array(10).fill(null), result: null }; save(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 function renderShare() {
   const { type: t, selfPercent, otherPercent } = getResult();
   app.innerHTML = `<section class="section-wrap"><button class="back-link" data-action="result">← 返回结果</button><div class="eyebrow">A LITTLE CARD TO KEEP</div><h1 class="page-heading">把这份观察，<br />留给自己或分享给别人。</h1><div class="share-stage"><article class="poster" id="poster"><div><div class="poster-brand">关系的重心 · 自我观察</div><div class="poster-type">${t.name}</div><div class="poster-tag">${t.summary}</div><div class="poster-score"><div class="score-row"><span>自我</span><span>${selfPercent}%</span></div><div class="score-track"><div class="score-self" style="width:${selfPercent}%"></div><div class="score-other"></div></div><div class="score-row"><span>对方</span><span>${otherPercent}%</span></div></div></div><div class="poster-footer">有能力爱别人，也有能力守住自己。<br />本结果仅供自我观察参考</div></article></div><div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">${button("保存结果海报", "download")}${button("分享链接", "native-share", "button button-outline")}</div></section>`;
@@ -90,14 +133,15 @@ async function downloadPoster() {
 }
 async function shareLink() { const data = { title: "关系的重心 · 我的测试结果", text: "我完成了感情自我与他人权重测试，来看看你的关系重心吧。", url: location.href }; try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(location.href); showToast("链接已复制，可以分享给朋友了。"); } } catch (e) { if (e.name !== "AbortError") showToast("暂时无法分享，请复制浏览器地址。 "); } }
 function renderTypes() {
-  app.innerHTML = `<section class="section-wrap"><div class="eyebrow">EIGHT WAYS OF RELATING</div><h1 class="page-heading">八种关系重心</h1><p class="page-intro">每种模式都包含自己的需要与力量。类型只是方便理解的称呼，不是好坏评价。</p><div class="type-list">${TYPES.map(t => `<article class="type-card"><div class="type-card-head"><h3>${t.name}</h3><small>${t.range}</small></div><p>${t.summary}</p></article>`).join("")}</div><div style="margin-top:27px">${button("开始测试", "start", "button button-outline")}</div></section>`;
-  app.querySelector('[data-action="start"]').addEventListener("click", () => setView("quiz"));
+  app.innerHTML = `<section class="section-wrap"><div class="eyebrow">EIGHT WAYS OF RELATING</div><h1 class="page-heading">八种关系重心</h1><p class="page-intro">每种模式都包含自己的需要与力量。类型只是方便理解的称呼，不是好坏评价。</p><div class="type-list">${TYPES.map(t => `<article class="type-card"><div class="type-card-head"><h3>${t.name}</h3><small>${t.range}</small></div><p class="type-summary">${t.summary}</p><p>${t.detail}</p><div class="type-insight"><strong>模式中的力量</strong><p>${t.strength}</p></div><div class="type-insight"><strong>可以留意</strong><p>${t.tip}</p></div></article>`).join("")}</div><div style="margin-top:27px">${button("开始测试", "start", "button button-outline")}</div></section>`;
+  app.querySelector('[data-action="start"]').addEventListener("click", startTest);
 }
 function renderAbout() {
-  app.innerHTML = `<section class="section-wrap"><div class="eyebrow">ABOUT THIS TEST</div><h1 class="page-heading">关于这份小测试</h1><div class="about-card"><h3>它是什么</h3><p>这是一份帮助你观察亲密关系中自我需求与对方需求的轻量测试，共 10 道日常情境题。请按自己通常会做的选择作答，而不是选择“看起来最正确”的答案。它仅供娱乐与自我观察，不是专业心理测评、诊断或治疗建议。</p></div><div class="about-card"><h3>四种回答与计分</h3><p>每题有四种相处倾向：A 自我优先（S +2）；B 协商折中（S +1、O +1）；C 共同参与（S +1、O +1，并记录共享倾向）；D 优先对方（O +2）。每题计入 2 分，完成 10 题后分别计算 S、O 总分和占比。B 与 C 的分数相同，但表达的相处方式不同。</p></div><div class="about-card"><h3>类型判定顺序</h3><ul><li>自我占比低于 30%：至少选择 3 次 C（共同参与）为相融型，否则为依附型。</li><li>其后，A 与 D 各至少 3 题为潮汐型；再判断疏离型（≥85%）与自守型（75%–不足 85%）。</li><li>其余按比例判断：有度型（60%–不足 75%）、对等型（45%–不足 60%）、偏予型（低于 45%）。</li></ul></div><div class="about-card"><h3>隐私与答题记录</h3><p>答案和结果只保存在当前设备的浏览器本地存储中，不需要创建账号，也不会提交到测试网站服务器。清除浏览器网站数据后，本地记录也会一并清除。</p></div><div style="margin-top:24px">${button("开始测试", "start")}</div></section>`;
-  app.querySelector('[data-action="start"]').addEventListener("click", () => setView("quiz"));
+  app.innerHTML = `<section class="section-wrap"><div class="eyebrow">ABOUT THIS TEST</div><h1 class="page-heading">关于这份小测试</h1><div class="about-card"><h3>它是什么</h3><p>这是一份帮助你观察亲密关系中自我需求与对方需求的轻量测试，共 10 道日常情境题。请按自己通常会做的选择作答，而不是选择“看起来最正确”的答案。它仅供娱乐与自我观察，不是专业心理测评、诊断或治疗建议。</p></div><div class="about-card"><h3>四种回答与计分</h3><p>每题有四种相处倾向：A 自我优先（S +2）；B 协商折中（S +1、O +1）；C 共同参与（S +1、O +1，并记录共享倾向）；D 优先对方（O +2）。每题计入 2 分，完成 10 题后分别计算 S、O 总分和占比。B 与 C 的分数相同，但表达的相处方式不同。</p></div><div class="about-card"><h3>类型判定顺序</h3><ul><li>自我占比低于 30%：至少选择 3 次 C（共同参与）为相融型，否则为依附型。</li><li>其后，A 与 D 各至少 3 题为潮汐型；再判断疏离型（≥85%）与自守型（75%–不足 85%）。</li><li>其余按比例判断：有度型（60%–不足 75%）、对等型（45%–不足 60%）、偏予型（低于 45%）。</li></ul></div><div class="about-card"><h3>隐私与答题记录</h3><p>答案和结果只保存在当前设备的浏览器本地存储中，不需要创建账号，也不会提交到测试网站服务器。最近两次完成结果会保存在本机，之后的新记录会替换更早的记录。清除浏览器网站数据后，本地记录也会一并清除。</p></div><div style="margin-top:24px">${button("开始测试", "start")}</div></section>`;
+  app.querySelector('[data-action="start"]').addEventListener("click", startTest);
 }
 document.querySelector(".brand").addEventListener("click", e => { e.preventDefault(); setView("home"); });
 const appreciationDialog = document.querySelector("#appreciation-dialog");
 document.querySelectorAll("[data-open-appreciation]").forEach(el => el.addEventListener("click", () => appreciationDialog.showModal()));
 render();
+
