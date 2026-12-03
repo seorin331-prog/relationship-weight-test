@@ -133,7 +133,7 @@ async function downloadPoster() {
 }
 async function shareLink() { const data = { title: "关系的重心 · 我的测试结果", text: "我完成了感情自我与他人权重测试，来看看你的关系重心吧。", url: location.href }; try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(location.href); showToast("链接已复制，可以分享给朋友了。"); } } catch (e) { if (e.name !== "AbortError") showToast("暂时无法分享，请复制浏览器地址。 "); } }
 function renderTypes() {
-  app.innerHTML = `<section class="section-wrap"><div class="eyebrow">EIGHT WAYS OF RELATING</div><h1 class="page-heading">八种关系重心</h1><p class="page-intro">每种模式都包含自己的需要与力量。类型只是方便理解的称呼，不是好坏评价。</p><div class="type-list">${TYPES.map(t => `<article class="type-card"><div class="type-card-head"><h3>${t.name}</h3><small>${t.range}</small></div><p class="type-summary">${t.summary}</p><p>${t.detail}</p><div class="type-insight"><strong>模式中的力量</strong><p>${t.strength}</p></div><div class="type-insight"><strong>可以留意</strong><p>${t.tip}</p></div></article>`).join("")}</div><div style="margin-top:27px">${button("开始测试", "start", "button button-outline")}</div></section>`;
+  app.innerHTML = `<section class="section-wrap"><div class="eyebrow">EIGHT WAYS OF RELATING</div><h1 class="page-heading">八种关系重心</h1><p class="page-intro">以下介绍每种关系重心的典型特点，帮助你快速了解不同相处模式。</p><div class="type-list">${TYPES.map(t => `<article class="type-card"><div class="type-card-head"><h3>${t.name}</h3><small>${t.range}</small></div><p class="type-summary">${t.summary}</p><p>${t.detail}</p></article>`).join("")}</div><div style="margin-top:27px">${button("开始测试", "start", "button button-outline")}</div></section>`;
   app.querySelector('[data-action="start"]').addEventListener("click", startTest);
 }
 function renderAbout() {
