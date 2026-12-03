@@ -32,7 +32,7 @@ function readState() {
   const empty = { view: "home", current: 0, answers: Array(10).fill(null), result: null, history: [] };
   try {
     const stored = JSON.parse(localStorage.getItem(KEY));
-    return stored && typeof stored === "object" ? { ...empty, ...stored, history: Array.isArray(stored.history) ? stored.history.slice(0, 2) : [] } : empty;
+    return stored && typeof stored === "object" ? { ...empty, ...stored, view: "home", history: Array.isArray(stored.history) ? stored.history.slice(0, 2) : [] } : empty;
   } catch { return empty; }
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
