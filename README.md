@@ -27,3 +27,4 @@
 - `index.html`：入口和语义结构
 - `styles.css`：响应式布局与视觉样式
 - `app.js`：题目、计分、判定及页面交互
+- `images/wechat-reward.jpg`：用户提供的微信自愿赞赏码

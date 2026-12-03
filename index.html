@@ -25,9 +25,18 @@
 
       <footer class="site-footer">
         <span>一份关于关系重心的自我观察</span>
+        <button class="support-link" id="support-open" type="button">赞赏随心</button>
         <span>无需登录 · 答案留在此设备</span>
       </footer>
     </div>
+    <dialog class="appreciation-dialog" id="appreciation-dialog" aria-labelledby="appreciation-title">
+      <form method="dialog"><button class="dialog-close" aria-label="关闭赞赏说明">×</button></form>
+      <div class="eyebrow">OPTIONAL THANKS</div>
+      <h2 id="appreciation-title">如果你愿意，请我喝杯茶</h2>
+      <p class="appreciation-copy">这份小测试会一直免费。只有在你觉得它带来一点帮助、而且刚好愿意时，再自愿赞赏就好；不赞赏也完全没关系。</p>
+      <img class="appreciation-qr" src="images/wechat-reward.jpg" alt="微信赞赏二维码" />
+      <p class="appreciation-note">自愿支持，不影响任何功能或测试结果。</p>
+    </dialog>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script src="app.js"></script>
   </body>

@@ -98,4 +98,6 @@ function renderAbout() {
   app.querySelector('[data-action="start"]').addEventListener("click", () => setView("quiz"));
 }
 document.querySelector(".brand").addEventListener("click", e => { e.preventDefault(); setView("home"); });
+const appreciationDialog = document.querySelector("#appreciation-dialog");
+document.querySelector("#support-open").addEventListener("click", () => appreciationDialog.showModal());
 render();
