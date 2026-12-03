@@ -98,23 +98,46 @@ function bindHistoryButtons() {
   }));
 }
 function calculate() {
-  const picks = state.answers; let s = 0, o = 0, aCount = 0, dCount = 0, shared = 0;
-  picks.forEach((v, i) => { if (v === 0) { s += 2; aCount++; } else if (v === 1) { s++; o++; } else if (v === 2) { s++; o++; if (QUESTIONS[i].shared[2]) shared++; } else if (v === 3) { o += 2; dCount++; } });
+  const picks = state.answers; let s = 0, o = 0;
+  const counts = countAnswerTypes(picks);
+  picks.forEach(v => { if (v === 0) s += 2; else if (v === 1 || v === 2) { s++; o++; } else if (v === 3) o += 2; });
+  const { aCount, dCount, cCount } = counts;
   const selfPercent = Math.round(s / (s + o) * 100); let type;
-  if (selfPercent < 30) type = shared >= 3 ? TYPES[7] : TYPES[4];
+  if (selfPercent < 30) type = cCount >= 3 ? TYPES[7] : TYPES[4];
   else if (aCount >= 3 && dCount >= 3) type = TYPES[6];
   else if (selfPercent >= 85) type = TYPES[5];
   else if (selfPercent >= 75) type = TYPES[0];
   else if (selfPercent >= 60) type = TYPES[1];
   else if (selfPercent >= 45) type = TYPES[2];
   else type = TYPES[3];
-  return { s, o, selfPercent, otherPercent: 100 - selfPercent, aCount, dCount, shared, typeId: type.id, completedAt: new Date().toISOString() };
+  return { s, o, selfPercent, otherPercent: 100 - selfPercent, ...counts, shared: cCount, typeId: type.id, completedAt: new Date().toISOString() };
 }
-function getResult() { if (!state.result) state.result = calculate(); return { ...state.result, type: TYPES.find(t => t.id === state.result.typeId) || TYPES[2] }; }
+function countAnswerTypes(picks) {
+  return picks.reduce((counts, answer) => {
+    if (answer === 0) counts.aCount++;
+    else if (answer === 1) counts.bCount++;
+    else if (answer === 2) counts.cCount++;
+    else if (answer === 3) counts.dCount++;
+    return counts;
+  }, { aCount: 0, bCount: 0, cCount: 0, dCount: 0 });
+}
+function getResult() {
+  if (!state.result) state.result = calculate();
+  const result = state.result;
+  const derivedCounts = countAnswerTypes(Array.isArray(result.answers) ? result.answers : state.answers);
+  return { ...result, ...Object.fromEntries(Object.entries(derivedCounts).map(([key, value]) => [key, result[key] ?? value])), shared: result.shared ?? derivedCounts.cCount, type: TYPES.find(t => t.id === result.typeId) || TYPES[2] };
+}
+function getClassificationReason(r) {
+  if (r.selfPercent < 30) return r.cCount >= 3
+    ? `自我占比低于 30%，且共同参与 C 选项有 ${r.cCount} 题（达到 3 题），判定为相融型。`
+    : `自我占比低于 30%，共同参与 C 选项为 ${r.cCount} 题（未达到 3 题），判定为依附型。`;
+  if (r.aCount >= 3 && r.dCount >= 3) return `自我优先 A 与优先对方 D 各有至少 3 题（A ${r.aCount} 题、D ${r.dCount} 题），判定为潮汐型。`;
+  return `自我占比 ${r.selfPercent}% 落在“${r.type.range}”区间，因此判定为${r.type.name}。`;
+}
 function renderCalculating() { app.innerHTML = `<section class="loading-view"><div><div class="loading-ring"></div><div class="eyebrow">A MOMENT FOR YOURSELF</div><p>正在计算你的关系权重…</p></div></section>`; }
 function renderResult() {
   const r = getResult(), t = r.type;
-  app.innerHTML = `<section class="section-wrap"><button class="back-link" data-action="home">← 返回首页</button><div class="result-layout"><div class="result-identity"><div class="eyebrow">YOUR RESULT</div><h1 class="result-name">${t.name}</h1><p class="result-tagline">${t.summary}</p><div class="score-row"><span>自我需求</span><span>${r.selfPercent}%</span></div><div class="score-track"><div class="score-self" style="width:${r.selfPercent}%"></div><div class="score-other"></div></div><div class="score-row"><span>对方需求</span><span>${r.otherPercent}%</span></div><p class="hero-note" style="margin-top:20px">S ${r.s} 分　·　O ${r.o} 分</p></div><div class="result-copy"><div class="eyebrow">A GENTLE REFLECTION</div><h3>你在关系中的样子</h3><p>${t.detail}</p><div class="insight-grid"><div class="insight"><strong>你的优势</strong><p>${t.strength}</p></div><div class="insight"><strong>可以留意</strong><p>${t.tip}</p></div></div><p class="hero-note">这次结果来自你的选择，只是一个观察角度，不定义完整的你。</p><div class="result-actions">${button("分享我的结果", "share")}${button("全部类型", "types", "button button-outline")}${button("重新测试", "restart", "button button-outline")}</div></div></div>${renderHistory()}</section>`;
+  app.innerHTML = `<section class="section-wrap"><button class="back-link" data-action="home">← 返回首页</button><div class="result-layout"><div class="result-identity"><div class="eyebrow">YOUR RESULT</div><h1 class="result-name">${t.name}</h1><p class="result-tagline">${t.summary}</p><div class="score-row"><span>自我需求</span><span>${r.selfPercent}%</span></div><div class="score-track"><div class="score-self" style="width:${r.selfPercent}%"></div><div class="score-other"></div></div><div class="score-row"><span>对方需求</span><span>${r.otherPercent}%</span></div><p class="hero-note" style="margin-top:20px">S ${r.s} 分　·　O ${r.o} 分</p><div class="score-detail"><h2>计分明细</h2><div class="answer-counts"><div><span>A · 自我优先</span><strong>${r.aCount} 题</strong></div><div><span>B · 协商折中</span><strong>${r.bCount} 题</strong></div><div><span>C · 共同参与</span><strong>${r.cCount} 题</strong></div><div><span>D · 优先对方</span><strong>${r.dCount} 题</strong></div></div><div class="score-equation"><p>S = A×2 + B + C = ${r.aCount}×2 + ${r.bCount} + ${r.cCount} = ${r.s} 分</p><p>O = D×2 + B + C = ${r.dCount}×2 + ${r.bCount} + ${r.cCount} = ${r.o} 分</p><small>总分 ${r.s + r.o} 分；自我占比 S÷总分，对方占比 O÷总分。</small></div><p class="classification-reason"><strong>类型判定</strong>${getClassificationReason(r)}</p></div></div><div class="result-copy"><div class="eyebrow">A GENTLE REFLECTION</div><h3>你在关系中的样子</h3><p>${t.detail}</p><div class="insight-grid"><div class="insight"><strong>你的优势</strong><p>${t.strength}</p></div><div class="insight"><strong>可以留意</strong><p>${t.tip}</p></div></div><p class="hero-note">这次结果来自你的选择，只是一个观察角度，不定义完整的你。</p><div class="result-actions">${button("分享我的结果", "share")}${button("全部类型", "types", "button button-outline")}${button("重新测试", "restart", "button button-outline")}</div></div></div>${renderHistory()}</section>`;
   app.querySelector('[data-action="home"]').addEventListener("click", () => setView("home")); app.querySelector('[data-action="share"]').addEventListener("click", () => setView("share")); app.querySelector('[data-action="types"]').addEventListener("click", () => setView("types")); app.querySelector('[data-action="restart"]').addEventListener("click", restart);
   bindHistoryButtons();
 }
