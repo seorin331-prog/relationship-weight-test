@@ -1,30 +1,30 @@
 const QUESTIONS = [
-  { text: "你有一个很想去的计划，对方希望你陪他，你会？", options: ["优先按自己计划来，可以之后再陪对方", "商量折中，找双方都合适的方式", "优先放下自己的安排，尽量一起行动"], shared: [false, false, true] },
-  { text: "当你们意见不一样时，通常？", options: ["坚持自己想法，不太愿意妥协", "互相沟通，各退一步", "优先顺着对方，不想争执"], shared: [false, false, false] },
-  { text: "对方冷淡、回复慢的时候，你的第一反应？", options: ["先顾好自己，不主动追问", "适当问一句，尊重对方需要空间", "心里慌张，反复想是不是自己哪里不好"], shared: [false, false, false] },
-  { text: "做重要决定（安排、选择），你更习惯？", options: ["自己先决定，再告知对方", "和对方一起商量决定", "希望尽量共同商量，一起参与重要选择"], shared: [false, false, true] },
-  { text: "空闲时间分配，你更倾向？", options: ["留给自己独处、做自己喜欢的事", "一半独处，一半陪伴对方", "大部分时间想一起安排、共享日常"], shared: [false, false, true] },
-  { text: "你表达需求的时候？", options: ["直接说出自己想要的，不压抑", "温和表达，同时顾及对方感受", "很少提自己需求，怕麻烦对方"], shared: [false, false, false] },
-  { text: "对方情绪不好的时候？", options: ["安慰一下，但不会承接太多，守住自己情绪", "耐心陪伴，互相分担情绪", "把对方情绪当成自己的责任，拼命哄"], shared: [false, false, false] },
-  { text: "如果你的爱好和对方的需求冲突？", options: ["不会放弃自己的爱好", "协调时间，两边兼顾", "试着把爱好变成共同活动，一起参与"], shared: [false, false, true] },
-  { text: "一段关系里，你更在意？", options: ["我开不开心、自在不自在", "两个人相处舒服、互相珍惜", "对方开不开心、满不满意"], shared: [false, false, false] },
-  { text: "被忽略的时候，你会？", options: ["收回心意，把注意力放回自己身上", "和对方好好沟通感受", "默默忍耐，害怕引起矛盾"], shared: [false, false, false] }
+  { text: "你已经安排好一件期待很久的事，对方临时希望你陪伴。你会怎样权衡自己的计划和这段相处？", options: ["保留原计划，清楚说明这件事对我很重要，并另约时间陪伴对方", "先听听双方的想法，看看能否调整时间或安排折中方案", "尽量把两个人都想做的事放进同一个安排里，一起完成", "优先取消自己的计划，按对方当下最希望的方式陪伴"], shared: [false, false, true, false] },
+  { text: "当你们对一件重要的事看法不同，谈了几轮仍没有一致意见时，你通常会怎么做？", options: ["坚持自己认为重要的原则，即使对方暂时不认同也愿意承担分歧", "继续沟通各自最在意的部分，寻找双方都能接受的调整", "先把共同目标说清楚，再一起设计一个两个人都愿意尝试的做法", "为了尽快恢复和气，先接受对方的意见，把自己的想法放到后面"], shared: [false, false, true, false] },
+  { text: "对方最近回复变慢、显得有些冷淡，而你还不清楚发生了什么。你更可能怎样回应？", options: ["先照顾好自己的情绪和日常安排，等自己准备好再决定是否联系", "找合适的时机简单询问近况，同时给对方留出解释和独处的空间", "坦诚分享彼此最近的感受，一起约定一个双方舒服的联系节奏", "主动增加联系和关心，尽量确认对方是否还在意这段关系"], shared: [false, false, true, false] },
+  { text: "面对搬家、旅行或长期安排这类会影响双方生活的重要决定，你更习惯怎样参与？", options: ["先独立想清楚自己的选择和底线，再把决定与理由告诉对方", "先分别整理想法，再一起讨论影响，做出双方都认可的决定", "把它当作两个人共同规划的生活项目，尽量一起收集信息和作决定", "优先了解对方最想要的结果，并尽可能按照对方的期待来安排"], shared: [false, false, true, false] },
+  { text: "当你有一段完整的空闲时间时，怎样分配会让你感觉自在，也能照顾到关系？", options: ["优先留出自己的独处时间，用熟悉的兴趣恢复精力，再安排见面", "在独处、朋友和伴侣之间做平衡，视这一周的状态灵活调整", "希望把各自喜欢的活动交替安排，也创造一起体验新事物的时间", "只要对方有空就尽量待在一起，其他个人安排可以往后挪"], shared: [false, false, true, false] },
+  { text: "当你发现自己有一个没有被满足的需要，但担心说出来会让对方为难时，你更可能怎样表达？", options: ["直接而具体地说出需要，并说明这是我的感受，不要求对方猜测", "挑合适的时机温和表达，也愿意听对方的现实困难和想法", "把彼此的期待一起摊开讨论，商量一个两个人都能参与的办法", "先压下自己的需要，尽量不增加对方负担，等对方主动察觉"], shared: [false, false, true, false] },
+  { text: "对方正经历低落或压力很大的阶段，你想支持对方，同时也保护自己的状态时，会怎么做？", options: ["表达关心并提供力所能及的帮助，同时明确自己能承担的范围", "陪对方聊一聊，询问现在需要倾听、建议还是一点空间", "和对方一起商量可以共同完成的小事，轮流分担支持与休息", "把对方的情绪当作自己的首要任务，尽可能持续安抚和解决问题"], shared: [false, false, true, false] },
+  { text: "如果你的长期爱好或重要安排与对方临时提出的需求撞在一起，你通常怎样处理？", options: ["保留对自己重要的安排，解释原因，并寻找之后支持对方的方式", "评估事情的紧急程度，调整时间，让双方的需要都得到回应", "看看能不能把原本各自的安排改成共同体验，让两个人都参与其中", "优先放弃或推迟自己的爱好，先满足对方当前提出的需求"], shared: [false, false, true, false] },
+  { text: "回想一段关系里让你感觉幸福的时刻，你觉得什么最能说明这段关系对你是好的？", options: ["我仍能做真实的自己，生活节奏和重要选择没有被关系挤掉", "双方都愿意倾听和调整，付出大体互相，也能谈论不舒服的事", "两个人能一起创造回忆、参与彼此生活，同时尊重各自的边界", "对方感到安心和满意，我愿意把很多时间与心力优先留给对方"], shared: [false, false, true, false] },
+  { text: "当你发现自己最近被忽略，而对方似乎没有意识到这件事时，你更可能怎样回应？", options: ["先把注意力放回自己的生活，确认我希望改变什么，再决定是否沟通", "找一个平静的时机说明具体感受，并听听对方当时的处境", "和对方一起讨论怎样更有连接感，约定两个人都愿意实践的小行动", "暂时不提自己的失落，继续体谅对方，希望对方之后自然注意到"], shared: [false, false, true, false] }
 ];
 
 const TYPES = [
-  { id: "self-guarded", name: "自守型", range: "自我占比 75%–不足 85%", summary: "有自己的生活节奏，也愿意为关系留出空间。", detail: "重心优先放在自己身上，恋爱是生活的一部分。你通常不会轻易为别人打乱计划，也会留意自己的边界和感受。", strength: "独立、有边界，能在关系中保有自己的生活。", tip: "也可以适度表达需要，让对方知道怎样靠近你。" },
-  { id: "measured", name: "有度型", range: "自我占比 60%–不足 75%", summary: "有底线也有体谅，亲近而有分寸。", detail: "你有自己的底线和节奏，也愿意体谅照顾对方，但通常不会无底线迁就，在独立与亲密之间保有松弛感。", strength: "既能照顾自己，也有余力回应对方。", tip: "遇到不舒服的事，及时说出来，比默默积累更轻松。" },
-  { id: "equal", name: "对等型", range: "自我占比 45%–不足 60%", summary: "重视双向付出，希望彼此都被看见。", detail: "你期待双向付出与互相体谅：你顾及我，我也顾及你。关系失衡时，你可能更容易感到失落，也会期待双方认真沟通、一起调整。", strength: "有合作意识，重视关系中的公平和回应。", tip: "平衡不一定每件事都一人一半，尝试说清彼此当下的需要。" },
-  { id: "giving", name: "偏予型", range: "自我占比 30%–不足 45%", summary: "习惯先照顾对方，也期待付出被回应。", detail: "你习惯优先照顾对方情绪，愿意让步和付出；与此同时，内心也期待自己的心意被看见、被回应。", strength: "体贴、愿意投入，能敏锐察觉对方的感受。", tip: "照顾对方时也问问自己是否愿意，给自己的需要留一个位置。" },
-  { id: "dependent", name: "依附型", range: "自我占比低于 30%", summary: "关系容易占据很多心力，自己的节奏可能被挤压。", detail: "你很容易围着对方转，情绪也可能跟着对方的回应起伏，有时会不自觉地放下自己的节奏和想法。", strength: "投入、敏感，重视亲密连接。", tip: "试着重新安排属于自己的时间，并把需求说出来；亲密不必靠牺牲自己来维持。" },
-  { id: "distant", name: "疏离型", range: "自我占比 85% 及以上", summary: "习惯保留空间，独立感是你的重要支点。", detail: "你可能很难投入深度亲密，习惯保持距离、不太依赖对方，也较少承接对方的情绪。这个结果只是当前作答呈现的倾向。", strength: "自我稳定，能守住个人空间和生活安排。", tip: "如果希望关系更靠近，可以从分享一件小感受开始。" },
-  { id: "tide", name: "潮汐型", range: "A 与 C 各至少选择 3 题", summary: "不同情境下的重心切换明显，像潮汐一样来回。", detail: "你的选择在偏向自己与偏向对方之间来回切换。可能对方热情时你会靠近，感到冷淡时又退缩；不同情境也可能唤起不同的需要。", strength: "能够根据情境调整，也能体会关系里的多种感受。", tip: "留意哪些情境让你特别想靠近或抽离，先看见触发点，再决定如何回应。" },
-  { id: "merged", name: "相融型", range: "自我占比低于 30%，且共享倾向明显", summary: "亲密和共同参与对你很重要，喜欢把生活连在一起。", detail: "你倾向于把许多事情变成两个人共同参与，希望一起安排、一起决定、共享日常。深度连接让你安心，也需要留意关系中的个人空间。", strength: "有强烈的共同感，重视陪伴与协作。", tip: "一起之外也保留各自的时间和兴趣，能让亲密更自在。" }
+  { id: "self-guarded", name: "自守型", range: "自我占比 75%–不足 85%", summary: "有自己的生活节奏，也愿意为关系留出空间。", detail: "你通常会先确认自己的计划、兴趣和边界，再决定怎样投入关系。恋爱对你很重要，但不会自动覆盖生活的其他部分；你愿意陪伴和沟通，也会在需要时保留自己的时间。", strength: "自我感较稳定，面对分歧时比较容易说清楚底线和可协商之处。", tip: "坚持自我并不需要把需求藏起来。适度邀请对方参与，也能让关系更有亲近感。" },
+  { id: "measured", name: "有度型", range: "自我占比 60%–不足 75%", summary: "有底线也有体谅，亲近而有分寸。", detail: "你能意识到自己想要什么，也愿意理解伴侣的处境。多数时候，你会在守住重要边界的同时寻找可行的折中，不急着把每一次让步理解成失去自我，也不要求所有事情都照自己的方式进行。", strength: "既能照顾个人生活，也有余力对关系作出回应，适应变化时比较灵活。", tip: "如果某件事已经让你不舒服，不妨早点讲清楚；及时协商比勉强忍耐更容易保持松弛。" },
+  { id: "equal", name: "对等型", range: "自我占比 45%–不足 60%", summary: "重视双向付出，希望彼此都被看见。", detail: "你倾向于把关系看成两个人共同经营的空间：既希望自己的感受被认真对待，也愿意主动理解对方。当付出、回应或决定权长期偏向一方时，你可能会比较敏锐地感到失衡，并期待双方通过沟通重新找到舒服的相处方式。", strength: "有合作意识，重视公平、尊重和双向回应，适合与愿意沟通的伴侣共同成长。", tip: "对等不代表每件事都必须一人一半。可以把注意力放在长期是否互相珍惜，并说清楚当前最需要的支持。" },
+  { id: "giving", name: "偏予型", range: "自我占比 30%–不足 45%", summary: "习惯先照顾对方，也期待付出被回应。", detail: "你较容易注意到伴侣的情绪和需要，也愿意主动付出、调整自己的安排。这样的体贴能让关系感到温暖，但如果你经常把自己的愿望放到最后，心里也可能渐渐积累疲惫，期待对方能看见并回应你的用心。", strength: "细腻、体贴、愿意投入，常能在对方还没开口时察觉关系中的变化。", tip: "付出之前可以停一下，问问自己是否真心愿意。把需要说出来，不会削弱你的体贴，反而让关心更可持续。" },
+  { id: "dependent", name: "依附型", range: "自我占比低于 30%", summary: "关系容易占据很多心力，自己的节奏可能被挤压。", detail: "你可能很在意伴侣的反应，并容易根据对方的情绪或回应调整自己的计划。有时，为了维持亲近感，你会先答应、先安抚或压下自己的想法；这并不意味着你不够独立，而可能说明这段关系目前牵动了你很多心力。", strength: "重视连接、愿意投入，对亲密关系中的细微变化通常很敏感。", tip: "试着恢复一两件属于自己的日常安排，并练习用具体的话表达需要。亲近可以建立在相互选择上，不必靠持续牺牲自己来换取。" },
+  { id: "distant", name: "疏离型", range: "自我占比 85% 及以上", summary: "习惯保留空间，独立感是你的重要支点。", detail: "你的回答显示，你往往更依靠自己的判断和生活安排，也可能不太习惯依赖别人或长时间承接对方的情绪。保持空间对你来说可能是安全感的一部分；这份结果只描述当前的作答倾向，并不说明你不能建立亲密关系。", strength: "独立性强，能在变化和压力中维持自己的节奏，也比较尊重个人边界。", tip: "如果你希望关系更靠近，可以从分享一件小感受或接受一次具体帮助开始，同时保留让你安心的空间。" },
+  { id: "tide", name: "潮汐型", range: "A 与 D 各至少选择 3 题", summary: "不同情境下的重心切换明显，像潮汐一样来回。", detail: "你的选择同时出现了多次明显偏向自己和明显偏向对方的回答，说明重心可能会随情境而变化。某些时候你很清楚地守住自己，另一些时候又愿意大幅让步；这可能与议题的重要程度、当下安全感或伴侣的状态有关。", strength: "能从不同角度理解关系，也可能根据情境调整自己的回应。", tip: "回想哪些情境最容易让你靠近或抽离，先辨认背后的需要，再选择回应方式，减少事后才发现自己勉强或退得太远。" },
+  { id: "merged", name: "相融型", range: "自我占比低于 30%，且多选共同参与", summary: "亲密和共同参与对你很重要，喜欢把生活连在一起。", detail: "你的回答显示，你在许多情境里都期待通过一起安排、共同决定和共享日常来建立亲密感。共同感可能让你觉得安心、有归属；与此同时，如果两个人总是必须一起行动，个人兴趣和独处空间也可能逐渐变少。", strength: "重视陪伴与协作，愿意把生活纳入共同规划，容易创造深度连接。", tip: "可以把“一起做”与“各自做”都纳入关系安排。保留个人时间并不代表疏远，也能让共同相处更有选择感。" }
 ];
 
 const app = document.querySelector("#app");
 const toast = document.querySelector("#toast");
-const KEY = "relationship-weight-test-v1";
+const KEY = "relationship-weight-test-v2";
 let state = readState();
 let toastTimer;
 
@@ -44,29 +44,29 @@ function render() {
   document.querySelectorAll("[data-view]").forEach(el => el.addEventListener("click", () => setView(el.dataset.view)));
 }
 function renderHome() {
-  app.innerHTML = `<section class="hero"><div class="hero-copy"><div class="eyebrow">A LITTLE TEST ABOUT LOVE</div><h1>在爱里，<br />你的重心<em>在哪里？</em></h1><p>用 10 道小问题，看看你在亲密关系中如何平衡自我需求与对方需求。不是评判，只是一次温柔的自我观察。</p><div class="hero-actions">${button(`开始测试 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`, "start")}<span class="hero-note">10 道题 · 无对错 · 结果仅供参考</span></div></div><div class="hero-art" aria-hidden="true"><div class="art-orbit"><div class="art-center">关系的重心</div><span class="art-dot dot-one"></span><span class="art-dot dot-two"></span><span class="art-dot dot-three"></span><span class="art-label label-self">自我</span><span class="art-label label-other">对方</span></div><div class="hero-stamp">认识自己<br />也靠近彼此</div></div></section>`;
+  app.innerHTML = `<section class="hero"><div class="hero-copy"><div class="eyebrow">A LITTLE TEST ABOUT LOVE</div><h1>在爱里，<br />你的重心<em>在哪里？</em></h1><p>通过 10 个更贴近日常相处的情境，观察你如何安排自己的需要、理解伴侣的感受，并在独立与亲密之间寻找适合自己的位置。结果不是好坏评判，也不是给你贴标签，而是一份帮助你开始自我觉察的小参考。</p><div class="hero-actions">${button(`开始测试 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`, "start")}<span class="hero-note">10 道题 · 每题 4 个选择 · 无对错 · 结果仅供参考</span></div></div><div class="hero-art" aria-hidden="true"><div class="art-orbit"><div class="art-center">关系的重心</div><span class="art-dot dot-one"></span><span class="art-dot dot-two"></span><span class="art-dot dot-three"></span><span class="art-label label-self">自我</span><span class="art-label label-other">对方</span></div><div class="hero-stamp">认识自己<br />也靠近彼此</div></div></section>`;
   app.querySelector('[data-action="start"]').addEventListener("click", () => { if (!state.answers.some(x => x !== null)) state.answers = Array(10).fill(null); setView("quiz"); });
 }
 function renderQuiz() {
   let index = Math.max(0, Math.min(9, Number(state.current) || 0)); state.current = index;
   const q = QUESTIONS[index], selected = state.answers[index];
-  app.innerHTML = `<section class="section-wrap"><div class="quiz-top"><span class="eyebrow">YOUR RELATIONSHIP RHYTHM</span><span class="quiz-count"><strong>${index + 1}</strong> / 10</span></div><div class="quiz-track"><div class="quiz-fill" style="width:${(index + 1) * 10}%"></div></div><div class="question-card"><div class="question-kicker">QUESTION ${String(index + 1).padStart(2, "0")}</div><h1 class="question-title">${escapeHtml(q.text)}</h1><div class="options">${q.options.map((option, i) => `<button class="option ${selected === i ? "selected" : ""}" data-option="${i}" aria-pressed="${selected === i}"><span class="option-key">${"ABC"[i]}</span><span class="option-copy">${escapeHtml(option)}</span><span class="option-mark" aria-hidden="true">✓</span></button>`).join("")}</div><div class="quiz-controls">${button("← 上一题", "prev", "button button-outline")}<button class="button" data-action="next" ${selected === null ? "disabled" : ""}>${index === 9 ? "查看结果 →" : "下一题 →"}</button></div></div></section>`;
+  app.innerHTML = `<section class="section-wrap"><div class="quiz-top"><span class="eyebrow">YOUR RELATIONSHIP RHYTHM</span><span class="quiz-count"><strong>${index + 1}</strong> / 10</span></div><div class="quiz-track"><div class="quiz-fill" style="width:${(index + 1) * 10}%"></div></div><div class="question-card"><div class="question-kicker">QUESTION ${String(index + 1).padStart(2, "0")}</div><h1 class="question-title">${escapeHtml(q.text)}</h1><div class="options">${q.options.map((option, i) => `<button class="option ${selected === i ? "selected" : ""}" data-option="${i}" aria-pressed="${selected === i}"><span class="option-key">${"ABCD"[i]}</span><span class="option-copy">${escapeHtml(option)}</span><span class="option-mark" aria-hidden="true">✓</span></button>`).join("")}</div><div class="quiz-controls">${button("← 上一题", "prev", "button button-outline")}<button class="button" data-action="next" ${selected === null ? "disabled" : ""}>${index === 9 ? "查看结果 →" : "下一题 →"}</button></div></div></section>`;
   app.querySelectorAll("[data-option]").forEach(el => el.addEventListener("click", () => { state.answers[index] = Number(el.dataset.option); save(); renderQuiz(); }));
   app.querySelector('[data-action="prev"]').addEventListener("click", () => { if (index === 0) setView("home"); else { state.current--; save(); renderQuiz(); } });
   app.querySelector('[data-action="next"]').addEventListener("click", () => { if (state.answers[index] === null) return; if (index < 9) { state.current++; save(); renderQuiz(); } else { state.result = calculate(); save(); setView("calculating"); setTimeout(() => { if (state.view === "calculating") setView("result"); }, 850); } });
 }
 function calculate() {
-  const picks = state.answers; let s = 0, o = 0, aCount = 0, cCount = 0, shared = 0;
-  picks.forEach((v, i) => { if (v === 0) { s += 2; aCount++; } else if (v === 1) { s++; o++; } else if (v === 2) { o += 2; cCount++; if (QUESTIONS[i].shared[2]) shared++; } });
+  const picks = state.answers; let s = 0, o = 0, aCount = 0, dCount = 0, shared = 0;
+  picks.forEach((v, i) => { if (v === 0) { s += 2; aCount++; } else if (v === 1) { s++; o++; } else if (v === 2) { s++; o++; if (QUESTIONS[i].shared[2]) shared++; } else if (v === 3) { o += 2; dCount++; } });
   const selfPercent = Math.round(s / (s + o) * 100); let type;
   if (selfPercent < 30) type = shared >= 3 ? TYPES[7] : TYPES[4];
-  else if (aCount >= 3 && cCount >= 3) type = TYPES[6];
+  else if (aCount >= 3 && dCount >= 3) type = TYPES[6];
   else if (selfPercent >= 85) type = TYPES[5];
   else if (selfPercent >= 75) type = TYPES[0];
   else if (selfPercent >= 60) type = TYPES[1];
   else if (selfPercent >= 45) type = TYPES[2];
   else type = TYPES[3];
-  return { s, o, selfPercent, otherPercent: 100 - selfPercent, aCount, cCount, shared, typeId: type.id, completedAt: new Date().toISOString() };
+  return { s, o, selfPercent, otherPercent: 100 - selfPercent, aCount, dCount, shared, typeId: type.id, completedAt: new Date().toISOString() };
 }
 function getResult() { if (!state.result) state.result = calculate(); return { ...state.result, type: TYPES.find(t => t.id === state.result.typeId) || TYPES[2] }; }
 function renderCalculating() { app.innerHTML = `<section class="loading-view"><div><div class="loading-ring"></div><div class="eyebrow">A MOMENT FOR YOURSELF</div><p>正在计算你的关系权重…</p></div></section>`; }
@@ -83,7 +83,7 @@ function renderShare() {
 }
 async function downloadPoster() {
   const { type: t, selfPercent, otherPercent } = getResult();
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200"><rect width="900" height="1200" fill="#ecf0e9"/><rect x="100" y="80" width="700" height="1040" fill="#fffefa" stroke="#dfe3db"/><text x="160" y="180" fill="#315c4b" font-size="24" font-family="sans-serif">关系的重心 · 自我观察</text><text x="160" y="350" fill="#242a27" font-size="92" font-family="sans-serif">${t.name}</text><text x="160" y="425" fill="#7b817b" font-size="28" font-family="sans-serif">${t.summary}</text><text x="160" y="590" fill="#315c4b" font-size="28" font-family="sans-serif">自我需求　${selfPercent}%</text><rect x="160" y="620" width="580" height="18" rx="9" fill="#c77962"/><rect x="160" y="620" width="${580 * selfPercent / 100}" height="18" rx="9" fill="#315c4b"/><text x="160" y="690" fill="#c77962" font-size="28" font-family="sans-serif">对方需求　${otherPercent}%</text><line x1="160" y1="970" x2="740" y2="970" stroke="#e7e5dd"/><text x="160" y="1030" fill="#999b94" font-size="22" font-family="sans-serif">有能力爱别人，也有能力守住自己。</text><text x="160" y="1070" fill="#999b94" font-size="18" font-family="sans-serif">本结果仅供自我观察参考</text></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200"><rect width="900" height="1200" fill="#e9f0f8"/><rect x="100" y="80" width="700" height="1040" fill="#ffffff" stroke="#dbe4ef"/><text x="160" y="180" fill="#315b91" font-size="24" font-family="sans-serif">关系的重心 · 自我观察</text><text x="160" y="350" fill="#202b39" font-size="92" font-family="sans-serif">${t.name}</text><text x="160" y="425" fill="#718096" font-size="28" font-family="sans-serif">${t.summary}</text><text x="160" y="590" fill="#315b91" font-size="28" font-family="sans-serif">自我需求　${selfPercent}%</text><rect x="160" y="620" width="580" height="18" rx="9" fill="#6c8fc4"/><rect x="160" y="620" width="${580 * selfPercent / 100}" height="18" rx="9" fill="#315b91"/><text x="160" y="690" fill="#6c8fc4" font-size="28" font-family="sans-serif">对方需求　${otherPercent}%</text><line x1="160" y1="970" x2="740" y2="970" stroke="#e2e9f2"/><text x="160" y="1030" fill="#919daf" font-size="22" font-family="sans-serif">有能力爱别人，也有能力守住自己。</text><text x="160" y="1070" fill="#919daf" font-size="18" font-family="sans-serif">本结果仅供自我观察参考</text></svg>`;
   const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" }), url = URL.createObjectURL(blob), img = new Image();
   img.onload = () => { const canvas = document.createElement("canvas"); canvas.width = 900; canvas.height = 1200; canvas.getContext("2d").drawImage(img, 0, 0); URL.revokeObjectURL(url); canvas.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "关系的重心-测试结果.png"; a.click(); URL.revokeObjectURL(a.href); }); };
   img.onerror = () => { URL.revokeObjectURL(url); showToast("海报生成失败，请重试。"); }; img.src = url;
@@ -94,10 +94,10 @@ function renderTypes() {
   app.querySelector('[data-action="start"]').addEventListener("click", () => setView("quiz"));
 }
 function renderAbout() {
-  app.innerHTML = `<section class="section-wrap"><div class="eyebrow">ABOUT THIS TEST</div><h1 class="page-heading">关于这份小测试</h1><div class="about-card"><h3>它是什么</h3><p>这是一份帮助你观察亲密关系中自我需求与对方需求的轻量测试。它仅供娱乐与自我观察，不是专业心理测评、诊断或治疗建议。</p></div><div class="about-card"><h3>计分方式</h3><p>一共 10 道单选题。A 代表偏向自我（S +2），B 代表中立对等（S +1、O +1），C 代表偏向对方（O +2）。总分为 S 与 O 之和，分别换算为百分比。</p></div><div class="about-card"><h3>类型判定顺序</h3><ul><li>自我占比低于 30%：若至少选中 3 个标记为共同参与的 C 选项，则为相融型；否则为依附型。</li><li>其次，A 与 C 各至少 3 题为潮汐型；再判断疏离型（≥85%）与自守型（≥75%）。</li><li>其余按比例判断：有度型（60%–75%）、对等型（45%–60%）、偏予型（低于 45%）。区间上限均不含。</li></ul></div><div class="about-card"><h3>隐私与答题记录</h3><p>答案和结果只保存在当前设备的浏览器本地存储中，不需要创建账号，也不会提交到测试网站服务器。清除浏览器网站数据后，本地记录也会一并清除。</p></div><div style="margin-top:24px">${button("开始测试", "start")}</div></section>`;
+  app.innerHTML = `<section class="section-wrap"><div class="eyebrow">ABOUT THIS TEST</div><h1 class="page-heading">关于这份小测试</h1><div class="about-card"><h3>它是什么</h3><p>这是一份帮助你观察亲密关系中自我需求与对方需求的轻量测试，共 10 道日常情境题。请按自己通常会做的选择作答，而不是选择“看起来最正确”的答案。它仅供娱乐与自我观察，不是专业心理测评、诊断或治疗建议。</p></div><div class="about-card"><h3>四种回答与计分</h3><p>每题有四种相处倾向：A 自我优先（S +2）；B 协商折中（S +1、O +1）；C 共同参与（S +1、O +1，并记录共享倾向）；D 优先对方（O +2）。每题计入 2 分，完成 10 题后分别计算 S、O 总分和占比。B 与 C 的分数相同，但表达的相处方式不同。</p></div><div class="about-card"><h3>类型判定顺序</h3><ul><li>自我占比低于 30%：至少选择 3 次 C（共同参与）为相融型，否则为依附型。</li><li>其后，A 与 D 各至少 3 题为潮汐型；再判断疏离型（≥85%）与自守型（75%–不足 85%）。</li><li>其余按比例判断：有度型（60%–不足 75%）、对等型（45%–不足 60%）、偏予型（低于 45%）。</li></ul></div><div class="about-card"><h3>隐私与答题记录</h3><p>答案和结果只保存在当前设备的浏览器本地存储中，不需要创建账号，也不会提交到测试网站服务器。清除浏览器网站数据后，本地记录也会一并清除。</p></div><div style="margin-top:24px">${button("开始测试", "start")}</div></section>`;
   app.querySelector('[data-action="start"]').addEventListener("click", () => setView("quiz"));
 }
 document.querySelector(".brand").addEventListener("click", e => { e.preventDefault(); setView("home"); });
 const appreciationDialog = document.querySelector("#appreciation-dialog");
-document.querySelector("#support-open").addEventListener("click", () => appreciationDialog.showModal());
+document.querySelectorAll("[data-open-appreciation]").forEach(el => el.addEventListener("click", () => appreciationDialog.showModal()));
 render();
